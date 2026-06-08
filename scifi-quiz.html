@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Sci-Fi Novels Should You Read Next?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181410;
+    --cream:#fff5e6;
+    --paper:#fffdf8;
+    --red:#e63b2e;
+    --red-dark:#b62418;
+    --yellow:#ffce32;
+    --teal:#1fb89e;
+    --pink:#ff5d8f;
+    --blue:#3666e0;
+    --purple:#8b3ad6;
+    --orange:#ff7a29;
+    --shadow:#181410;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Barlow',sans-serif;
+    color:var(--ink);
+    background-color:var(--cream);
+    background-image:radial-gradient(var(--shadow) 1.1px, transparent 1.2px);
+    background-size:18px 18px;
+    background-attachment:fixed;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:22px 16px 140px}
+  .screen{display:none;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+  .screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* shared bits */
+  .badge{
+    display:inline-block;background:var(--ink);color:var(--yellow);
+    font-family:'Archivo Black';font-size:13px;letter-spacing:.18em;
+    padding:7px 14px;border-radius:999px;text-transform:uppercase;
+    transform:rotate(-3deg);box-shadow:3px 3px 0 var(--red);
+  }
+  .card{
+    background:var(--paper);border:3px solid var(--ink);border-radius:16px;
+    box-shadow:7px 7px 0 var(--ink);
+  }
+  .btn{
+    font-family:'Archivo Black';cursor:pointer;border:3px solid var(--ink);
+    background:var(--red);color:#fff;border-radius:14px;
+    padding:16px 26px;font-size:18px;letter-spacing:.02em;
+    box-shadow:5px 5px 0 var(--ink);transition:transform .08s, box-shadow .08s;
+    text-transform:uppercase;
+  }
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+  .btn[disabled]{background:#cdc4b4;color:#7c7464;cursor:not-allowed;box-shadow:5px 5px 0 #7c7464;border-color:#7c7464}
+  .btn[disabled]:hover{transform:none}
+
+  /* ---- COVER SCREEN ---- */
+  #cover{text-align:center;padding-top:18px}
+  #cover h1{
+    font-family:'Archivo Black';line-height:.92;margin:22px 0 8px;
+    font-size:clamp(38px,9vw,84px);text-transform:uppercase;
+    color:var(--ink);
+  }
+  #cover h1 .hl{color:var(--red);display:inline-block;transform:rotate(-2deg)}
+  #cover h1 .hl2{
+    background:var(--yellow);padding:0 .12em;display:inline-block;
+    transform:rotate(1.5deg);box-shadow:4px 4px 0 var(--ink);border:3px solid var(--ink);
+    border-radius:6px;
+  }
+  .sub{font-size:clamp(17px,2.6vw,21px);font-weight:600;max-width:560px;margin:18px auto 0;color:#4a4236}
+  .floaties{font-size:34px;letter-spacing:.2em;margin:26px 0 2px}
+  .cover-meta{margin-top:8px;font-weight:700;font-size:14px;letter-spacing:.08em;color:#8a8174;text-transform:uppercase}
+  #cover .btn{margin-top:30px;font-size:22px;padding:20px 40px;background:var(--teal)}
+
+  /* ---- QUIZ SCREEN ---- */
+  .qhead{text-align:center;margin-bottom:6px}
+  .qhead h2{font-family:'Archivo Black';font-size:clamp(26px,5vw,40px);text-transform:uppercase;line-height:1;margin:14px 0 6px}
+  .qhead p{font-weight:600;color:#5a5246;max-width:560px;margin:0 auto;font-size:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .book{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .book .top{display:flex;gap:0}
+  .cov{
+    flex:0 0 78px;min-height:118px;display:flex;align-items:center;justify-content:center;
+    border-right:3px solid var(--ink);position:relative;padding:8px;text-align:center;
+  }
+  .cov span{font-family:'Archivo Black';font-size:11px;line-height:1.05;color:#fff;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.35);text-transform:uppercase}
+  .cov .yr{position:absolute;bottom:4px;left:0;right:0;font-size:9px;letter-spacing:.05em;opacity:.85}
+  .meta{padding:11px 13px 8px;flex:1}
+  .meta h3{font-family:'Archivo Black';font-size:16px;line-height:1.05;text-transform:uppercase}
+  .meta .auth{font-weight:700;font-size:12.5px;color:var(--red-dark);margin:3px 0 5px;letter-spacing:.01em}
+  .meta .blurb{font-size:13px;color:#4a4236;font-weight:500}
+  .rate{display:flex;border-top:3px solid var(--ink)}
+  .rate button{
+    flex:1;border:0;border-right:3px solid var(--ink);background:var(--paper);
+    cursor:pointer;padding:9px 2px 7px;font-family:'Barlow';font-weight:800;
+    font-size:10.5px;color:#6a6254;text-transform:uppercase;letter-spacing:.02em;
+    transition:background .1s;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;
+  }
+  .rate button .e{font-size:20px}
+  .rate button:last-child{border-right:0}
+  .rate button:hover{background:var(--cream)}
+  .rate button.on{color:#fff}
+  .rate button.on.r0{background:#7c7464}
+  .rate button.on.r1{background:var(--blue)}
+  .rate button.on.r2{background:var(--teal)}
+  .rate button.on.r3{background:var(--red)}
+
+  /* sticky footer */
+  .footer{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:var(--ink);color:#fff;border-top:4px solid var(--yellow);
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 18px;
+  }
+  .footer .count{font-family:'Archivo Black';font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+  .footer .count em{color:var(--yellow);font-style:normal}
+  .footer .btn{background:var(--yellow);color:var(--ink);font-size:16px;padding:13px 22px;box-shadow:4px 4px 0 var(--red)}
+  .footer .btn:hover{box-shadow:2px 2px 0 var(--red)}
+  .footer .btn[disabled]{background:#5a5246;color:#a39a8a;box-shadow:4px 4px 0 #2a251e}
+
+  /* ---- RESULTS ---- */
+  #results{text-align:center}
+  .arche{padding:30px 26px;margin:14px 0 30px;background:var(--purple);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink)}
+  .arche .kicker{font-family:'Archivo Black';font-size:13px;letter-spacing:.2em;color:var(--yellow);text-transform:uppercase}
+  .arche h2{font-family:'Archivo Black';font-size:clamp(28px,6vw,48px);line-height:1;margin:10px 0 12px;text-transform:uppercase}
+  .arche p{font-weight:600;max-width:560px;margin:0 auto;font-size:16px;opacity:.96}
+  .reclabel{font-family:'Archivo Black';text-transform:uppercase;font-size:clamp(20px,4vw,28px);margin-bottom:18px}
+  .reclabel .u{background:var(--yellow);padding:0 8px;border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+  .recs{display:flex;flex-direction:column;gap:20px;text-align:left}
+  .rec{display:flex;gap:0;overflow:hidden}
+  .rec .cov{flex:0 0 110px;min-height:auto}
+  .rec .cov span{font-size:14px}
+  .rec .body{padding:16px 18px;flex:1}
+  .rec .rank{font-family:'Archivo Black';font-size:12px;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+  .rec .body h3{font-family:'Archivo Black';font-size:19px;text-transform:uppercase;line-height:1.05;margin:3px 0}
+  .rec .body .auth{font-weight:700;font-size:13px;color:var(--red-dark);margin-bottom:7px}
+  .rec .body .blurb{font-size:14px;color:#4a4236;font-weight:500;margin-bottom:10px}
+  .vibes{display:flex;flex-wrap:wrap;gap:6px}
+  .vibe{font-family:'Barlow';font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.03em;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:4px 10px}
+  #retake{margin:34px auto 0;background:var(--teal);display:block}
+  @media(max-width:640px){
+    .rec{flex-direction:column}
+    .rec .cov{flex:0 0 auto;min-height:90px;border-right:0;border-bottom:3px solid var(--ink)}
+  }
+  .empty{background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:16px;font-weight:700;margin-bottom:18px;box-shadow:5px 5px 0 var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <section id="cover" class="screen active">
+    <span class="badge">📚 Sci-Fi Quiz 📚</span>
+    <h1>Which <span class="hl">Sci-Fi Novels</span><br>Should You <span class="hl2">Read Next?</span></h1>
+    <p class="sub">Rate the classics, the cult faves, and the boundary-breakers you've actually heard of. We'll read your aura and prescribe <strong>3 books</strong> from across the galaxy.</p>
+    <div class="floaties">🚀 🪐 🤖 👽 🛸</div>
+    <p class="cover-meta">Drawn from 100 of the genre's best · No wrong answers, just better TBR piles</p>
+    <button class="btn" onclick="startQuiz()">Start the Quiz →</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="qhead">
+      <span class="badge" style="box-shadow:3px 3px 0 var(--teal)">Step 1 of 2</span>
+      <h2>Rate These Reads</h2>
+      <p>React to as many as you like — the more honest you are, the spookier-accurate your picks. Skip anything you've never met.</p>
+    </div>
+    <div class="grid" id="quizGrid"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen">
+    <span class="badge" style="box-shadow:3px 3px 0 var(--purple)">Your Results ✨</span>
+    <div class="arche">
+      <div class="kicker">You are…</div>
+      <h2 id="archeTitle"></h2>
+      <p id="archeBlurb"></p>
+    </div>
+    <div id="emptyNote"></div>
+    <div class="reclabel">Read These <span class="u">3 Next</span> 👇</div>
+    <div class="recs" id="recList"></div>
+    <button class="btn" id="retake" onclick="retake()">↺ Retake the Quiz</button>
+  </section>
+
+</div>
+
+<!-- sticky footer (quiz only) -->
+<div class="footer" id="footer" style="display:none">
+  <div class="count"><em id="rateCount">0</em> rated</div>
+  <button class="btn" id="seeBtn" onclick="showResults()" disabled>See My Picks →</button>
+</div>
+
+<script>
+/* ---------------- DATA: 100 novels ---------------- */
+const PAL = ['var(--red)','var(--yellow)','var(--teal)','var(--pink)','var(--blue)','var(--purple)','var(--orange)'];
+function covColor(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length];}
+
+const BOOKS = [
+ {t:"Frankenstein",a:"Mary Shelley",y:1818,b:"The genre's origin point — a teenager invents the modern monster.",g:["literary","ai_robots","religion_phil","dark","cerebral"]},
+ {t:"Twenty Thousand Leagues Under the Sea",a:"Jules Verne",y:1870,b:"Foundational tech adventure beneath the waves.",g:["hard_sf","action","ecology"]},
+ {t:"The Time Machine",a:"H.G. Wells",y:1895,b:"The blueprint for time travel and class allegory.",g:["time_travel","dystopia","politics_empire","cerebral"]},
+ {t:"The War of the Worlds",a:"H.G. Wells",y:1898,b:"The original alien invasion.",g:["first_contact","action","dark"]},
+ {t:"We",a:"Yevgeny Zamyatin",y:1924,b:"The dystopia that taught Orwell and Huxley.",g:["dystopia","politics_empire","cerebral"]},
+ {t:"Brave New World",a:"Aldous Huxley",y:1932,b:"Engineered happiness as a velvet trap.",g:["dystopia","biopunk","cerebral","literary"]},
+ {t:"War with the Newts",a:"Karel Čapek",y:1936,b:"Anti-fascist satire from the man who coined 'robot.'",g:["humor","dystopia","politics_empire","dark"]},
+ {t:"Nineteen Eighty-Four",a:"George Orwell",y:1949,b:"The defining surveillance state.",g:["dystopia","politics_empire","dark","literary","cerebral"]},
+ {t:"I, Robot",a:"Isaac Asimov",y:1950,b:"The Three Laws of Robotics, story by story.",g:["ai_robots","hard_sf","cerebral"]},
+ {t:"The Martian Chronicles",a:"Ray Bradbury",y:1950,b:"Lyrical fables of colonizing Mars.",g:["space_opera","lyrical","literary","first_contact"]},
+ {t:"Foundation",a:"Isaac Asimov",y:1951,b:"Galactic empire and the math of history.",g:["space_opera","politics_empire","cerebral"]},
+ {t:"Fahrenheit 451",a:"Ray Bradbury",y:1953,b:"Burning books and numbing screens.",g:["dystopia","literary","dark","cerebral"]},
+ {t:"Childhood's End",a:"Arthur C. Clarke",y:1953,b:"Transcendent, unsettling first contact.",g:["first_contact","cerebral","religion_phil"]},
+ {t:"The Stars My Destination",a:"Alfred Bester",y:1956,b:"A proto-cyberpunk revenge rocket.",g:["cyberpunk","action","space_opera","dark"]},
+ {t:"A Canticle for Leibowitz",a:"Walter M. Miller Jr.",y:1959,b:"Monks preserve knowledge across post-nuclear millennia.",g:["post_apoc","religion_phil","cerebral","literary"]},
+ {t:"Solaris",a:"Stanisław Lem",y:1961,b:"A sentient ocean and the limits of understanding.",g:["first_contact","cerebral","literary","language_mind"]},
+ {t:"A Wrinkle in Time",a:"Madeleine L'Engle",y:1962,b:"A beloved gateway into the cosmic.",g:["ya","space_opera","hopeful","religion_phil"]},
+ {t:"Dune",a:"Frank Herbert",y:1965,b:"Ecology, religion, and empire on a desert world — the best-selling SF novel ever.",g:["space_opera","ecology","religion_phil","politics_empire","cerebral"],quiz:true},
+ {t:"Babel-17",a:"Samuel R. Delany",y:1966,b:"Language as a weapon, from a pioneering Black, gay author.",g:["language_mind","space_opera","queer","cerebral"]},
+ {t:"Flowers for Algernon",a:"Daniel Keyes",y:1966,b:"Intelligence gained — and lost.",g:["literary","language_mind","dark","cerebral"]},
+ {t:"The Moon Is a Harsh Mistress",a:"Robert A. Heinlein",y:1966,b:"Lunar revolution led by a sentient computer.",g:["ai_robots","politics_empire","action","space_opera"]},
+ {t:"Do Androids Dream of Electric Sheep?",a:"Philip K. Dick",y:1968,b:"The basis for Blade Runner — what's even real?",g:["ai_robots","cyberpunk","dark","cerebral","literary"]},
+ {t:"2001: A Space Odyssey",a:"Arthur C. Clarke",y:1968,b:"Evolution, AI, and the cosmic sublime.",g:["first_contact","ai_robots","cerebral","lyrical"]},
+ {t:"Slaughterhouse-Five",a:"Kurt Vonnegut",y:1969,b:"Time-unstuck antiwar satire. So it goes.",g:["time_travel","humor","literary","dark","politics_empire"]},
+ {t:"The Left Hand of Darkness",a:"Ursula K. Le Guin",y:1969,b:"A world without fixed gender — a feminist landmark.",g:["feminist","queer","first_contact","literary","cerebral"],quiz:true},
+ {t:"Roadside Picnic",a:"Arkady & Boris Strugatsky",y:1972,b:"An alien 'Zone' mystery that inspired Stalker.",g:["first_contact","weird","dark","cerebral"]},
+ {t:"The Dispossessed",a:"Ursula K. Le Guin",y:1974,b:"An anarchist utopia squares off against a capitalist world.",g:["utopian","politics_empire","cerebral","literary"],quiz:true},
+ {t:"The Forever War",a:"Joe Haldeman",y:1974,b:"Vietnam refracted through interstellar combat and relativity.",g:["military","space_opera","dark","politics_empire"]},
+ {t:"The Female Man",a:"Joanna Russ",y:1975,b:"Radical feminist SF across four parallel women.",g:["feminist","queer","literary","cerebral"]},
+ {t:"Dhalgren",a:"Samuel R. Delany",y:1975,b:"An experimental, queer urban epic.",g:["queer","weird","literary","cerebral","dark"]},
+ {t:"Woman on the Edge of Time",a:"Marge Piercy",y:1976,b:"A feminist utopia/dystopia and mental-health critique.",g:["feminist","utopian","time_travel","cerebral"]},
+ {t:"Gateway",a:"Frederik Pohl",y:1977,b:"Alien-tech prospecting wrapped in psychoanalysis.",g:["first_contact","space_opera","cerebral","dark"]},
+ {t:"The Hitchhiker's Guide to the Galaxy",a:"Douglas Adams",y:1979,b:"The funniest book in the genre. Don't panic.",g:["humor","space_opera","hopeful"],quiz:true},
+ {t:"Kindred",a:"Octavia E. Butler",y:1979,b:"Time travel into slavery — a cornerstone of Afrofuturism.",g:["time_travel","race_colonial","literary","dark"],quiz:true},
+ {t:"Native Tongue",a:"Suzette Haden Elgin",y:1984,b:"Women build a secret language under patriarchy.",g:["feminist","language_mind","dystopia"]},
+ {t:"Neuromancer",a:"William Gibson",y:1984,b:"The book that launched cyberpunk and 'cyberspace.'",g:["cyberpunk","ai_robots","dark","action"],quiz:true},
+ {t:"The Handmaid's Tale",a:"Margaret Atwood",y:1985,b:"A theocratic reproductive dystopia.",g:["dystopia","feminist","literary","dark"],quiz:true},
+ {t:"Ender's Game",a:"Orson Scott Card",y:1985,b:"Child soldiers and a galaxy-spanning game.",g:["military","space_opera","ya","action"]},
+ {t:"Contact",a:"Carl Sagan",y:1985,b:"First contact grounded in real science.",g:["first_contact","hard_sf","cerebral","religion_phil"]},
+ {t:"The Player of Games",a:"Iain M. Banks",y:1988,b:"The friendliest door into the post-scarcity Culture.",g:["space_opera","utopian","politics_empire","cerebral"]},
+ {t:"Cyteen",a:"C.J. Cherryh",y:1988,b:"Cloning, power, and identity in dense political SF.",g:["ai_robots","politics_empire","cerebral","literary"]},
+ {t:"Hyperion",a:"Dan Simmons",y:1989,b:"Canterbury Tales in space — baroque space opera.",g:["space_opera","literary","religion_phil","dark","cerebral"]},
+ {t:"Jurassic Park",a:"Michael Crichton",y:1990,b:"Chaos theory meets resurrected dinosaurs.",g:["hard_sf","action","ecology","dark"]},
+ {t:"A Fire Upon the Deep",a:"Vernor Vinge",y:1992,b:"Galaxy-scale ideas and pack-mind aliens.",g:["space_opera","first_contact","hard_sf","cerebral"]},
+ {t:"Red Mars",a:"Kim Stanley Robinson",y:1992,b:"The definitive terraforming saga.",g:["hard_sf","ecology","politics_empire","cerebral"]},
+ {t:"Doomsday Book",a:"Connie Willis",y:1992,b:"A time-traveling historian caught amid plague.",g:["time_travel","literary","dark"]},
+ {t:"Snow Crash",a:"Neal Stephenson",y:1992,b:"Metaverse, memetics, and pizza-delivery satire.",g:["cyberpunk","humor","action"],quiz:true},
+ {t:"Parable of the Sower",a:"Octavia E. Butler",y:1993,b:"Prescient climate collapse and the birth of a new faith.",g:["climate","post_apoc","race_colonial","religion_phil","dark"],quiz:true},
+ {t:"The Giver",a:"Lois Lowry",y:1993,b:"A YA dystopia about engineered sameness.",g:["ya","dystopia","cerebral"]},
+ {t:"The Diamond Age",a:"Neal Stephenson",y:1995,b:"Nanotech and a book that raises a girl.",g:["cyberpunk","ai_robots","feminist","cerebral"]},
+ {t:"The Sparrow",a:"Mary Doria Russell",y:1996,b:"Jesuit first contact and the problem of suffering.",g:["first_contact","religion_phil","literary","dark"]},
+ {t:"Brown Girl in the Ring",a:"Nalo Hopkinson",y:1998,b:"Caribbean folklore in a near-future Toronto.",g:["post_apoc","race_colonial","weird","dark"]},
+ {t:"Perdido Street Station",a:"China Miéville",y:2000,b:"Genre-bending 'New Weird' urban SF.",g:["weird","dark","politics_empire"]},
+ {t:"Oryx and Crake",a:"Margaret Atwood",y:2003,b:"Biotech apocalypse and corporate hubris.",g:["biopunk","climate","post_apoc","dystopia","dark","literary"]},
+ {t:"Cloud Atlas",a:"David Mitchell",y:2004,b:"Nested narratives spanning past to far future.",g:["literary","time_travel","dystopia","cerebral"]},
+ {t:"Never Let Me Go",a:"Kazuo Ishiguro",y:2005,b:"A quietly devastating clone story by a Nobel laureate.",g:["biopunk","literary","dark","ai_robots","cerebral"]},
+ {t:"Old Man's War",a:"John Scalzi",y:2005,b:"Brisk, witty military SF.",g:["military","space_opera","action","humor"]},
+ {t:"Spin",a:"Robert Charles Wilson",y:2005,b:"The stars vanish; time accelerates around Earth.",g:["hard_sf","first_contact","cerebral"]},
+ {t:"Blindsight",a:"Peter Watts",y:2006,b:"Hard SF on consciousness and first contact.",g:["hard_sf","first_contact","ai_robots","dark","cerebral"]},
+ {t:"The Road",a:"Cormac McCarthy",y:2006,b:"Spare, literary post-apocalypse.",g:["post_apoc","literary","dark"]},
+ {t:"The Hunger Games",a:"Suzanne Collins",y:2008,b:"The YA dystopia that defined a decade.",g:["ya","dystopia","action"],quiz:true},
+ {t:"Little Brother",a:"Cory Doctorow",y:2008,b:"Surveillance, hacking, and civil liberties.",g:["ya","cyberpunk","politics_empire","action"]},
+ {t:"The Windup Girl",a:"Paolo Bacigalupi",y:2009,b:"Biopunk and climate crisis in future Thailand.",g:["biopunk","climate","dark","politics_empire"]},
+ {t:"Who Fears Death",a:"Nnedi Okorafor",y:2010,b:"Post-apocalyptic Sudan — foundational Africanfuturism.",g:["post_apoc","race_colonial","feminist","weird","dark"]},
+ {t:"Zoo City",a:"Lauren Beukes",y:2010,b:"Noir SF in a magical-realist Johannesburg.",g:["weird","race_colonial","dark","action"]},
+ {t:"The Three-Body Problem",a:"Liu Cixin",y:2014,b:"China's blockbuster first-contact epic; first translated Hugo winner.",g:["hard_sf","first_contact","cerebral"],quiz:true},
+ {t:"Ready Player One",a:"Ernest Cline",y:2011,b:"A VR treasure hunt soaked in nostalgia.",g:["cyberpunk","ya","action","humor"]},
+ {t:"Leviathan Wakes",a:"James S.A. Corey",y:2011,b:"The launch of The Expanse's solar-system opera.",g:["space_opera","politics_empire","action"]},
+ {t:"Ancillary Justice",a:"Ann Leckie",y:2013,b:"An AI in a single body, playing with gendered language. Hugo + Nebula + Clarke.",g:["space_opera","ai_robots","queer","feminist","cerebral"],quiz:true},
+ {t:"The Martian",a:"Andy Weir",y:2014,b:"Problem-solving survival on Mars, with jokes.",g:["hard_sf","action","humor"],quiz:true},
+ {t:"Annihilation",a:"Jeff VanderMeer",y:2014,b:"Eerie ecological weird fiction in 'Area X.'",g:["weird","ecology","dark","cerebral"],quiz:true},
+ {t:"Station Eleven",a:"Emily St. John Mandel",y:2014,b:"Pandemic collapse and the survival of art.",g:["post_apoc","literary","hopeful"]},
+ {t:"The Long Way to a Small Angry Planet",a:"Becky Chambers",y:2014,b:"Warm, queer, found-family space opera.",g:["space_opera","queer","hopeful"],quiz:true},
+ {t:"The Fifth Season",a:"N.K. Jemisin",y:2015,b:"Oppression rendered as geology; began a record three-straight Hugo wins.",g:["post_apoc","race_colonial","weird","dark","feminist"],quiz:true},
+ {t:"Children of Time",a:"Adrian Tchaikovsky",y:2015,b:"Uplifted spiders and deep-time evolution.",g:["hard_sf","first_contact","ecology","cerebral"]},
+ {t:"The Power",a:"Naomi Alderman",y:2016,b:"Women gain a deadly power; the world inverts.",g:["feminist","dystopia","dark","literary"]},
+ {t:"All the Birds in the Sky",a:"Charlie Jane Anders",y:2016,b:"Science vs. magic, by a leading trans author.",g:["weird","queer","climate","hopeful"]},
+ {t:"Too Like the Lightning",a:"Ada Palmer",y:2016,b:"Dense, philosophical 25th-century politics.",g:["politics_empire","utopian","cerebral","literary","queer"]},
+ {t:"An Unkindness of Ghosts",a:"Rivers Solomon",y:2017,b:"Slavery and gender aboard a generation ship.",g:["space_opera","race_colonial","queer","feminist","dark"]},
+ {t:"Autonomous",a:"Annalee Newitz",y:2017,b:"Pharma piracy, robots, and gender.",g:["biopunk","ai_robots","queer","cerebral"]},
+ {t:"Rosewater",a:"Tade Thompson",y:2018,b:"An alien biodome in near-future Nigeria. Clarke winner.",g:["first_contact","race_colonial","weird","dark"]},
+ {t:"The Calculating Stars",a:"Mary Robinette Kowal",y:2018,b:"An alternate space race led by women 'computers.'",g:["feminist","hard_sf","hopeful","action"]},
+ {t:"Trail of Lightning",a:"Rebecca Roanhorse",y:2018,b:"A Diné monster-hunter — landmark Indigenous futurism.",g:["race_colonial","post_apoc","action","weird"]},
+ {t:"Frankenstein in Baghdad",a:"Ahmed Saadawi",y:2018,b:"War-torn Baghdad reimagines Shelley. IPAF winner.",g:["weird","literary","dark","politics_empire"]},
+ {t:"The Memory Police",a:"Yōko Ogawa",y:2019,b:"A hauntingly quiet dystopia of enforced forgetting.",g:["dystopia","literary","dark","lyrical","cerebral"]},
+ {t:"Exhalation",a:"Ted Chiang",y:2019,b:"Philosophically precise, deeply humane SF stories.",g:["cerebral","ai_robots","literary","hopeful","language_mind"]},
+ {t:"Gideon the Ninth",a:"Tamsyn Muir",y:2019,b:"Lesbian necromancers in space. A cult favorite.",g:["space_opera","queer","weird","humor"],quiz:true},
+ {t:"This Is How You Lose the Time War",a:"Amal El-Mohtar & Max Gladstone",y:2019,b:"A lyrical, queer epistolary time-war romance.",g:["queer","time_travel","lyrical","literary"]},
+ {t:"A Memory Called Empire",a:"Arkady Martine",y:2019,b:"Language, identity, and empire. Hugo winner.",g:["space_opera","language_mind","politics_empire","queer","cerebral"]},
+ {t:"Network Effect",a:"Martha Wells",y:2020,b:"A full-length outing for the anxious Murderbot. Hugo + Nebula.",g:["ai_robots","space_opera","humor","action","queer"]},
+ {t:"Tender Is the Flesh",a:"Agustina Bazterrica",y:2020,b:"A visceral dystopia of legalized cannibalism.",g:["dystopia","biopunk","dark","literary"]},
+ {t:"Klara and the Sun",a:"Kazuo Ishiguro",y:2021,b:"An 'Artificial Friend' observes human love.",g:["ai_robots","literary","hopeful","cerebral"],quiz:true},
+ {t:"A Master of Djinn",a:"P. Djèlí Clark",y:2021,b:"A magical steampunk Cairo mystery. Nebula winner.",g:["weird","race_colonial","action","humor"]},
+ {t:"Light from Uncommon Stars",a:"Ryka Aoki",y:2021,b:"Violins, demons, and donuts; trans author and lead.",g:["queer","weird","hopeful","lyrical"]},
+ {t:"The Mountain in the Sea",a:"Ray Nayler",y:2022,b:"First contact with hyper-intelligent octopuses.",g:["first_contact","ecology","ai_robots","cerebral"]},
+ {t:"Babel",a:"R.F. Kuang",y:2022,b:"Dark academia on language, translation, and colonialism. Nebula + Locus.",g:["race_colonial","language_mind","literary","dark","politics_empire"]},
+ {t:"Chain-Gang All-Stars",a:"Nana Kwame Adjei-Brenyah",y:2023,b:"A searing dystopia of gladiatorial prison reform.",g:["dystopia","race_colonial","dark","literary","action"]},
+ {t:"Some Desperate Glory",a:"Emily Tesh",y:2023,b:"Queer military space opera that interrogates fascism. Hugo winner.",g:["military","space_opera","queer","politics_empire","action"]},
+ {t:"The Saint of Bright Doors",a:"Vajra Chandrasekera",y:2023,b:"Genre-defying, postcolonial speculative fiction. Nebula winner.",g:["weird","race_colonial","literary","cerebral"]},
+ {t:"The Ministry of Time",a:"Kaliane Bradley",y:2024,b:"A time-travel romance and spy thriller; a 2024 breakout.",g:["time_travel","queer","literary","humor","hopeful"]},
+];
+
+/* ---------------- tag labels + archetypes ---------------- */
+const LABEL = {
+ hard_sf:"hard science", space_opera:"sweeping space opera", cyberpunk:"cyberpunk grit",
+ biopunk:"biotech nightmares", dystopia:"dystopian dread", utopian:"utopian dreaming",
+ post_apoc:"after-the-end survival", climate:"climate reckoning", first_contact:"first contact",
+ time_travel:"time travel", military:"military SF", weird:"the New Weird", ya:"YA energy",
+ humor:"big laughs", literary:"literary heft", feminist:"feminist fire", queer:"queer storytelling",
+ race_colonial:"race & empire", ai_robots:"AI & robots", language_mind:"language & the mind",
+ ecology:"deep ecology", religion_phil:"religion & philosophy", politics_empire:"political intrigue",
+ dark:"a dark streak", hopeful:"hope & warmth", cerebral:"big ideas", action:"page-turning action",
+ lyrical:"lyrical prose"
+};
+const ARCHE_ORDER = ["queer","feminist","race_colonial","weird","cyberpunk","ecology","climate","first_contact","ai_robots","humor","time_travel","military","biopunk","dystopia","utopian","post_apoc","space_opera","hard_sf","literary","language_mind","religion_phil","politics_empire","ya","lyrical","action","dark","cerebral"];
+const ARCHE = {
+ queer:["The Starlit Romantic","You read for ache and tenderness as much as wonder. Give you a love story smuggled aboard a starship and you're gone for the night."],
+ feminist:["The Burn-It-All-Down Visionary","You like your speculative fiction with teeth — futures that question who holds power, and stories that refuse to ask permission."],
+ race_colonial:["The Empire Interrogator","You're drawn to books that turn the telescope on history itself: colonialism, resistance, and whose story gets told."],
+ weird:["The Connoisseur of the Uncanny","Normal endings bore you. You want the floor to tilt, the genre to blur, and to come out a little changed."],
+ cyberpunk:["The Jacked-In Rebel","Neon, data, and corporate rot. You like a future that's cracked at the edges and a protagonist sticking it to the system."],
+ ecology:["The Deep-Time Naturalist","Spiders, oceans, octopuses, whole ecosystems — you read on a geological clock and love non-human minds."],
+ climate:["The Clear-Eyed Climate Prophet","You don't flinch from the forecast. You want fiction that takes the warming world seriously and looks for a way through."],
+ first_contact:["The Hopeful Xenophile","The big question for you is always: are we alone? You read toward the moment of meeting the genuinely Other."],
+ ai_robots:["The Robot Sympathizer","You'd take the android's side. Minds made of code, the ethics of creation — that's your whole heart."],
+ humor:["The Towel-Toting Wisecracker","Life, the universe, and everything goes down easier with a joke. You want SF that's clever and never takes itself too seriously."],
+ time_travel:["The Temporally Unstuck","Causality is more of a suggestion to you. Paradox, memory, and 'so it goes' are exactly your speed."],
+ military:["The Boots-on-the-Ground Strategist","You read for the cost of conflict and the people in the trenches — best when it makes you question the war it depicts."],
+ biopunk:["The Wetware Futurist","Gene-hacks, engineered bodies, and biotech run amok. The next frontier you fear and love is the human animal itself."],
+ dystopia:["The Card-Carrying Doomscroller","You find a strange comfort in worst-case scenarios — the better to recognize the cracks forming in our own."],
+ utopian:["The Stubborn Utopian","You read to imagine doing it better. Show you a society that actually works and you'll happily argue its blueprints all night."],
+ post_apoc:["The After-the-End Survivor","The world's already ended — now what? You're here for what people rebuild, carry, and become afterward."],
+ space_opera:["The Galaxy-Brained Dreamer","You want scope: empires, fleets, deep-space politics, and a cast you'd follow to the next arm of the galaxy."],
+ hard_sf:["The Slide-Rule Daydreamer","Show your work. You love SF that earns its wonder with real physics and a problem worth solving."],
+ literary:["The Highbrow Stargazer","For you the sentences matter as much as the spaceships. You read SF that doubles as serious literature."],
+ language_mind:["The Linguistic Hacker","Words, codes, and consciousness fascinate you — the books where the real frontier is the human mind."],
+ religion_phil:["The Cosmic Philosopher","You read SF as theology by other means: faith, meaning, and the very big questions, set against the very big dark."],
+ politics_empire:["The Backroom Schemer","Court intrigue, factions, and the machinery of power — you love a story where the real battle is in the negotiations."],
+ ya:["The Reluctant Chosen One","Fast, fierce, and propulsive. You like a young hero, high stakes, and a story you can't put down."],
+ lyrical:["The Prose Romantic","You read with your ear. The right sentence can undo you, and you seek out SF that's also poetry."],
+ action:["The Adrenaline Reader","Keep it moving. You want momentum, stakes, and a book that physically won't let you go to bed."],
+ dark:["The Fearless Pessimist","You're not afraid of the bleak. You want SF that stares hard things down and doesn't blink."],
+ cerebral:["The Big-Idea Junkie","You read for the concept that rewires your brain. The 'whoa' is the whole point."]
+};
+
+/* ---------------- state ---------------- */
+const WEIGHT = [-1, 0, 1, 2];        // Nope / Meh / Yes / Obsessed
+const LABELS  = ["🙅 Nope","😐 Meh","😍 Yes!","🤯 Obsessed"];
+const EMO = ["🙅","😐","😍","🤯"];
+const TXT = ["Nope","Meh","Yes!","Obsessed"];
+const ratings = {}; // index -> 0..3
+const quizBooks = BOOKS.map((b,i)=>({...b,i})).filter(b=>b.quiz);
+
+function startQuiz(){
+  buildQuiz();
+  swap('quiz');
+  document.getElementById('footer').style.display='flex';
+}
+function swap(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function buildQuiz(){
+  const grid=document.getElementById('quizGrid');
+  grid.innerHTML='';
+  quizBooks.forEach(bk=>{
+    const card=document.createElement('div');
+    card.className='card book';
+    let rateHtml='';
+    for(let r=0;r<4;r++){
+      rateHtml+=`<button data-i="${bk.i}" data-r="${r}" onclick="rate(${bk.i},${r})"><span class="e">${EMO[r]}</span>${TXT[r]}</button>`;
+    }
+    card.innerHTML=`
+      <div class="top">
+        <div class="cov" style="background:${covColor(bk.t)}">
+          <span>${bk.t}<span class="yr">${bk.y}</span></span>
+        </div>
+        <div class="meta">
+          <h3>${bk.t}</h3>
+          <div class="auth">${bk.a}</div>
+          <div class="blurb">${bk.b}</div>
+        </div>
+      </div>
+      <div class="rate" id="rate-${bk.i}">${rateHtml}</div>`;
+    grid.appendChild(card);
+  });
+}
+function rate(i,r){
+  ratings[i]=r;
+  const row=document.getElementById('rate-'+i);
+  row.querySelectorAll('button').forEach(btn=>{
+    btn.classList.remove('on','r0','r1','r2','r3');
+    if(+btn.dataset.r===r){btn.classList.add('on','r'+r);}
+  });
+  const n=Object.keys(ratings).length;
+  document.getElementById('rateCount').textContent=n;
+  const see=document.getElementById('seeBtn');
+  see.disabled = n<1;
+}
+
+/* ---------------- recommendation engine ---------------- */
+function recommend(){
+  const affinity={};
+  const likedTags=new Set();
+  Object.entries(ratings).forEach(([i,r])=>{
+    const w=WEIGHT[r];
+    BOOKS[i].g.forEach(tag=>{
+      affinity[tag]=(affinity[tag]||0)+w;
+      if(w>0) likedTags.add(tag);
+    });
+  });
+  // score every non-quiz book
+  const scored=BOOKS.map((b,i)=>{
+    if(b.quiz) return null;
+    let s=0;
+    b.g.forEach(t=>{ s+=(affinity[t]||0); });
+    s=s/Math.sqrt(b.g.length); // dampen heavily-tagged books
+    return {b,i,s};
+  }).filter(Boolean);
+  scored.sort((a,b)=> b.s-a.s || a.b.y-b.b.y);
+  const recs=scored.slice(0,3);
+
+  // archetype: highest positive affinity tag, tie -> flavor order
+  let best=null,bestVal=-Infinity;
+  for(const tag of ARCHE_ORDER){
+    const v=affinity[tag]||0;
+    if(v>0 && v>bestVal){bestVal=v;best=tag;}
+  }
+  return {recs,affinity,likedTags,best};
+}
+
+function showResults(){
+  const {recs,affinity,likedTags,best}=recommend();
+  // archetype
+  const arche = best? ARCHE[best] : ["The Open-Minded Explorer","You kept your cards close — so here's a spread across the whole galaxy. Rate a few more next time for spookier accuracy."];
+  document.getElementById('archeTitle').textContent=arche[0];
+  document.getElementById('archeBlurb').textContent=arche[1];
+
+  const note=document.getElementById('emptyNote');
+  note.innerHTML = Object.keys(ratings).length<3
+    ? `<div class="empty">⚡ Heads up: you only rated a couple of books, so these picks are a friendly guess. Hit retake and react to a few more for laser-accuracy.</div>`
+    : '';
+
+  const list=document.getElementById('recList');
+  list.innerHTML='';
+  recs.forEach((r,idx)=>{
+    // shared vibes = this book's tags that the reader rated positively, ranked by affinity
+    const vibes=r.b.g
+      .filter(t=>likedTags.has(t))
+      .sort((a,b)=>(affinity[b]||0)-(affinity[a]||0))
+      .slice(0,3)
+      .map(t=>`<span class="vibe">${LABEL[t]}</span>`).join('');
+    const why = vibes || `<span class="vibe">a wildcard for you ✨</span>`;
+    const el=document.createElement('div');
+    el.className='card rec';
+    el.innerHTML=`
+      <div class="cov" style="background:${covColor(r.b.t)}"><span>${r.b.t}<span class="yr">${r.b.y}</span></span></div>
+      <div class="body">
+        <div class="rank">Pick #${idx+1} · matched your vibe</div>
+        <h3>${r.b.t}</h3>
+        <div class="auth">${r.b.a} · ${r.b.y}</div>
+        <div class="blurb">${r.b.b}</div>
+        <div class="vibes">${why}</div>
+      </div>`;
+    list.appendChild(el);
+  });
+
+  document.getElementById('footer').style.display='none';
+  swap('results');
+}
+
+function retake(){
+  for(const k in ratings) delete ratings[k];
+  document.getElementById('rateCount').textContent='0';
+  document.getElementById('seeBtn').disabled=true;
+  buildQuiz();
+  swap('quiz');
+  document.getElementById('footer').style.display='flex';
+}
+</script>
+</body>
+</html>
